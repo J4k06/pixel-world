@@ -1,0 +1,206 @@
+
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pixel World – Hosting Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #ffffff;
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    padding: 32px 16px 48px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .sub { color: #57606a; font-size: 13px; margin-bottom: 32px; }
+
+  /* Method cards */
+  .method {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .method-header {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .badge-rec  { background: #dcfce7; color: #166534; }
+  .badge-alt  { background: #dbeafe; color: #1e40af; }
+  .badge-fast { background: #fef9c3; color: #854d0e; }
+  .method-title { font-weight: 600; font-size: 15px; }
+  .method-body { padding: 18px 18px 20px; }
+
+  /* Steps */
+  .steps { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(step);
+    background: #3b82d4;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .steps li p { margin: 0; }
+
+  code {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    color: #d63384;
+  }
+
+  .result-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #166534;
+  }
+  .result-box strong { display: block; margin-bottom: 2px; }
+
+  a { color: #3b82d4; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .tip {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #78350f;
+    margin-top: 12px;
+  }
+
+  .divider {
+    text-align: center;
+    color: #57606a;
+    font-size: 12px;
+    margin: 8px 0 24px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: #adb5bd;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 18px;
+    margin-top: 32px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🎮 Pixel World online veröffentlichen</h1>
+  <p class="sub">Damit das Spiel per Link erreichbar ist, muss die Datei irgendwo gehostet werden. Hier sind die zwei besten kostenlosen Methoden.</p>
+
+  
+  <div class="method">
+    <div class="method-header">
+      <span class="badge badge-rec">✓ Empfohlen</span>
+      <span class="method-title">Methode 1 — GitHub Pages</span>
+      <span style="color:#57606a;font-size:12px;margin-left:auto">kostenlos · dauerhaft · kein Ablauf</span>
+    </div>
+    <div class="method-body">
+      <ol class="steps">
+        <li><p>Gehe zu <a href="https://github.com" target="_blank">github.com</a> und erstelle ein kostenloses Konto (falls noch nicht vorhanden).</p></li>
+        <li><p>Klicke oben rechts auf <strong>„+"</strong> → <strong>„New repository"</strong>. Nenn es z. B. <code>pixel-world</code>. Stelle sicher, dass es auf <strong>Public</strong> steht. Klicke <strong>„Create repository"</strong>.</p></li>
+        <li><p>Im neuen Repository: klicke <strong>„uploading an existing file"</strong> (der Link im leeren Repo). Ziehe deine <code>pixel_world.html</code> in das Upload-Feld. <strong>Wichtig:</strong> Benenne die Datei in <code>index.html</code> um (entweder vorher lokal oder nach dem Upload über „Rename").</p></li>
+        <li><p>Klicke <strong>„Commit changes"</strong> um die Datei zu speichern.</p></li>
+        <li><p>Gehe zu <strong>Settings → Pages</strong> (linke Seitenleiste). Unter <em>Branch</em> wähle <code>main</code>, Ordner <code>/ (root)</code>. Klicke <strong>Save</strong>.</p></li>
+        <li><p>Nach ca. 1–2 Minuten erscheint oben ein grüner Banner mit deinem Link.</p></li>
+      </ol>
+      <div class="result-box">
+        <strong>Dein Link sieht so aus:</strong>
+        https://DEIN-USERNAME.github.io/pixel-world/
+      </div>
+      <div class="tip">💡 Tipp: Den Link kannst du jederzeit an Freunde weitergeben. Das Spiel läuft direkt im Browser, ohne Installation.</div>
+    </div>
+  </div>
+
+  <div class="divider">— oder schneller, aber mit Ablaufdatum —</div>
+
+  
+  <div class="method">
+    <div class="method-header">
+      <span class="badge badge-fast">⚡ Schnellste Option</span>
+      <span class="method-title">Methode 2 — itch.io</span>
+      <span style="color:#57606a;font-size:12px;margin-left:auto">kostenlos · speziell für Spiele</span>
+    </div>
+    <div class="method-body">
+      <ol class="steps">
+        <li><p>Gehe zu <a href="https://itch.io" target="_blank">itch.io</a> → <strong>Register</strong> → kostenloses Konto erstellen.</p></li>
+        <li><p>Klicke auf deinen Avatar oben rechts → <strong>„Upload new project"</strong>.</p></li>
+        <li><p>Gib dem Spiel einen Titel (z. B. <em>Pixel World</em>). Unter <em>Kind of project</em>: <strong>HTML</strong>. Unter <em>Pricing</em>: <strong>No payment</strong>.</p></li>
+        <li><p>Erstelle eine ZIP-Datei mit <code>pixel_world.html</code> (als <code>index.html</code> darin). Lade die ZIP hoch. Setze den Haken bei <strong>„This file will be played in the browser"</strong>.</p></li>
+        <li><p>Klicke <strong>„Save &amp; view page"</strong>. Dein Spiel ist sofort online.</p></li>
+      </ol>
+      <div class="result-box">
+        <strong>Dein Link sieht so aus:</strong>
+        https://DEIN-USERNAME.itch.io/pixel-world
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="method">
+    <div class="method-header">
+      <span class="badge badge-alt">🖱 Drag &amp; Drop</span>
+      <span class="method-title">Methode 3 — Netlify Drop</span>
+      <span style="color:#57606a;font-size:12px;margin-left:auto">kostenlos · kein Konto nötig</span>
+    </div>
+    <div class="method-body">
+      <ol class="steps">
+        <li><p>Benenne <code>pixel_world.html</code> in <code>index.html</code> um und lege sie in einen Ordner.</p></li>
+        <li><p>Gehe zu <a href="https://app.netlify.com/drop" target="_blank">app.netlify.com/drop</a>.</p></li>
+        <li><p>Ziehe den <strong>Ordner</strong> (nicht die Datei allein) direkt in die Seite.</p></li>
+        <li><p>Fertig — du bekommst sofort einen Link.</p></li>
+      </ol>
+      <div class="result-box">
+        <strong>Dein Link sieht so aus:</strong>
+        https://zufaelliger-name-123.netlify.app
+      </div>
+      <div class="tip">⚠ Ohne Konto läuft der Link nur 1 Stunde. Mit kostenlosem Netlify-Konto dauerhaft.</div>
+    </div>
+  </div>
+
+</div>
+<footer>Made with IBM Bob</footer>
+</body>
+</html>
